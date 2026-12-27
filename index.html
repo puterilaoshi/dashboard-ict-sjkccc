@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Penggunaan Bilik &amp; Peranti ICT 2025-2026 | SJK(C) Choong Chee</title>
+  <meta name="description" content="Ringkasan data sebenar inventori peranti, jadual dan peratus penggunaan Bilik ICT 2025-2026, aktiviti berbukti serta galeri makmal komputer SJK(C) Choong Chee.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#kandungan-utama">Langkau ke kandungan utama</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="masthead-brand">
+        <p class="school-code">SJK(C) Choong Chee, Hulu Yam Lama (Kod: BBC5027)</p>
+        <h1 class="site-title">Data Penggunaan Bilik &amp; Peranti ICT 2025-2026</h1>
+      </div>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false" aria-label="Tukar ke mod gelap">
+          Mod gelap
+        </button>
+        <button type="button" class="btn btn-secondary" id="print-btn">
+          Cetak / PDF
+        </button>
+        <button type="button" class="btn btn-primary" id="export-json-btn">
+          Simpan sandaran
+        </button>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Navigasi bahagian dashboard">
+      <div class="container nav-inner">
+        <button type="button" class="nav-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list">
+          Menu bahagian
+        </button>
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a href="#ringkasan">Ringkasan</a></li>
+          <li><a href="#jadual-penggunaan">Jadual &amp; Peratus</a></li>
+          <li><a href="#inventori-peranti">Inventori Peranti</a></li>
+          <li><a href="#program-log">Program &amp; Log</a></li>
+          <li><a href="#galeri-makmal">Galeri Makmal</a></li>
+          <li><a href="#rangkaian-sumber">Rangkaian &amp; Sumber</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="kandungan-utama">
+    <!-- Bahagian 1: Ringkasan eksekutif asimetri -->
+    <section id="ringkasan" class="band band-lead" aria-labelledby="tajuk-ringkasan">
+      <div class="container lead-grid">
+        <div class="lead-focal">
+          <h2 id="tajuk-ringkasan" class="section-kicker">Penggunaan berjadual rasmi Bilik ICT</h2>
+          <div class="focal-stat-row">
+            <span class="focal-figure" id="hero-pct">48.0%</span>
+            <div class="focal-meta">
+              <strong id="hero-slots">24 / 50 slot waktu</strong>
+              <span id="hero-label">Jadual Mei 2026 (720 minit/minggu)</span>
+            </div>
+          </div>
+          <p class="lead-note" id="hero-note">
+            Kiraan hanya merangkumi slot jadual tetap rasmi BM dan BC dalam fail <code>(Mei 2026) ICT时间表 .docx</code>. Program khas seperti Keyboard Warrior, Jom Belajar Guna iPad, dan bengkel guru belum mempunyai log jam/slot lengkap dalam folder ICT 2026.
+          </p>
+          <p class="lead-comparison" id="hero-comparison">
+            Perbandingan jadual tetap Okt 2025: <strong>72.0%</strong> (36 / 50 slot grid termasuk 4 slot ICT).
+          </p>
+        </div>
+
+        <aside class="lead-ledger" aria-label="Ringkasan inventori peranti direkodkan">
+          <h2 class="ledger-heading">Peranti direkodkan</h2>
+          <dl class="ledger-list">
+            <div class="ledger-row">
+              <dt>Komputer meja &amp; laptop</dt>
+              <dd id="summary-computers">46 berfungsi</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Tablet Samsung Tab S6 Lite</dt>
+              <dd id="summary-tablets">18 / 20 berfungsi</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Chromebook</dt>
+              <dd id="summary-chromebook">0 (tiada rekod)</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>iPad</dt>
+              <dd id="summary-ipad">Belum direkod</dd>
+            </div>
+          </dl>
+          <div class="ledger-footer">
+            <a class="inline-link" href="#inventori-peranti">Lihat pecahan penuh &amp; kemas kini</a>
+            <span class="status-meta" id="extra-log-summary">Log tambahan manual: 0 slot</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bahagian 2: Jadual & Peratus Penggunaan -->
+    <section id="jadual-penggunaan" class="band" aria-labelledby="tajuk-jadual">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2 id="tajuk-jadual">Jadual &amp; peratus penggunaan Bilik ICT</h2>
+            <p class="band-sub">Data dijana terus daripada fail jadual rasmi 2025 dan 2026. Pilih jadual untuk semak taburan hari dan subjek.</p>
+          </div>
+
+          <div class="controls-row">
+            <div class="segmented" role="tablist" aria-label="Pilih versi jadual">
+              <button type="button" class="seg-btn" role="tab" id="tab-mei2026" data-schedule="mei2026" aria-selected="true" aria-controls="panel-jadual">Mei 2026</button>
+              <button type="button" class="seg-btn" role="tab" id="tab-jan2026" data-schedule="jan2026" aria-selected="false" aria-controls="panel-jadual">Jan 2026</button>
+              <button type="button" class="seg-btn" role="tab" id="tab-okt2025" data-schedule="okt2025" aria-selected="false" aria-controls="panel-jadual">Okt 2025</button>
+            </div>
+
+            <div class="denom-field">
+              <label for="denom-select">Asas kiraan</label>
+              <select id="denom-select">
+                <option value="50">50 slot (termasuk PERH)</option>
+                <option value="49">49 slot (tolak 1 PERH)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-jadual" role="tabpanel" aria-labelledby="tab-mei2026">
+          <div class="schedule-meta-strip">
+            <div class="meta-item">
+              <span class="meta-label">Tarikh kuat kuasa</span>
+              <strong id="sched-effective">11 Mei 2026</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Slot berjadual</span>
+              <strong id="sched-slots">24 / 50 slot</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Jumlah masa</span>
+              <strong id="sched-minutes">720 minit / minggu</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Peratus penggunaan</span>
+              <strong class="accent-text" id="sched-pct">48.0%</strong>
+            </div>
+          </div>
+
+          <p class="source-callout" id="sched-note"></p>
+
+          <div class="chart-and-subjects">
+            <div class="chart-block">
+              <h3>Hari manakah Bilik ICT paling padat mengikut jadual rasmi?</h3>
+              <p class="chart-caption">Setiap hari mempunyai 10 slot pengajaran (30 minit setiap satu, 7.15 pagi hingga 12.35 tengah hari, tidak termasuk Rehat 9.15-9.35).</p>
+              <div class="day-bars" id="day-bars" aria-live="polite"></div>
+            </div>
+
+            <div class="subject-block">
+              <h3>Pecahan subjek</h3>
+              <table class="simple-table" id="subject-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Subjek</th>
+                    <th scope="col" class="num">Slot</th>
+                    <th scope="col" class="num">Minit</th>
+                    <th scope="col" class="num">Bahagian</th>
+                  </tr>
+                </thead>
+                <tbody id="subject-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="timetable-wrap">
+            <div class="timetable-header">
+              <h3>Grid jadual mingguan</h3>
+              <span class="scroll-hint">Leret ke kanan pada skrin kecil untuk melihat semua waktu.</span>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-label="Grid jadual waktu Bilik ICT, boleh skrol melintang">
+              <table class="timetable" id="timetable-grid">
+                <thead>
+                  <tr>
+                    <th scope="col" class="sticky-col">Hari</th>
+                    <th scope="col">W1<br><span class="th-time">7.15-7.45</span></th>
+                    <th scope="col">W2<br><span class="th-time">7.45-8.15</span></th>
+                    <th scope="col">W3<br><span class="th-time">8.15-8.45</span></th>
+                    <th scope="col">W4<br><span class="th-time">8.45-9.15</span></th>
+                    <th scope="col" class="rehat-col">Rehat<br><span class="th-time">9.15-9.35</span></th>
+                    <th scope="col">W5<br><span class="th-time">9.35-10.05</span></th>
+                    <th scope="col">W6<br><span class="th-time">10.05-10.35</span></th>
+                    <th scope="col">W7<br><span class="th-time">10.35-11.05</span></th>
+                    <th scope="col">W8<br><span class="th-time">11.05-11.35</span></th>
+                    <th scope="col">W9<br><span class="th-time">11.35-12.05</span></th>
+                    <th scope="col">W10<br><span class="th-time">12.05-12.35</span></th>
+                    <th scope="col" class="num">Isi</th>
+                  </tr>
+                </thead>
+                <tbody id="timetable-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="comparison-block">
+          <h3>Perbandingan jadual 2025 hingga 2026</h3>
+          <div class="table-scroll">
+            <table class="simple-table comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Versi jadual</th>
+                  <th scope="col">Subjek berjadual</th>
+                  <th scope="col" class="num">Slot grid</th>
+                  <th scope="col" class="num">Minit / minggu</th>
+                  <th scope="col" class="num">Peratus</th>
+                  <th scope="col">Catatan sumber</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bahagian 3: Inventori Peranti -->
+    <section id="inventori-peranti" class="band band-alt" aria-labelledby="tajuk-inventori">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2 id="tajuk-inventori">Inventori peranti ICT</h2>
+            <p class="band-sub">Jumlah sebenar daripada fail inventori dan kod perolehan. Anda boleh mengemas kini unit Chromebook, iPad atau catatan lokasi.</p>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="add-device-btn">Tambah / kemas kini peranti</button>
+            <button type="button" class="btn btn-secondary" id="export-inv-csv-btn">Muat turun CSV</button>
+            <button type="button" class="btn btn-ghost" id="reset-inv-btn">Tetap semula data asal</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="segmented" role="group" aria-label="Tapis ikut lokasi">
+            <button type="button" class="seg-btn filter-loc-btn" data-loc="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="seg-btn filter-loc-btn" data-loc="Bilik Komputer" aria-pressed="false">Bilik Komputer</button>
+            <button type="button" class="seg-btn filter-loc-btn" data-loc="Pejabat" aria-pressed="false">Pejabat</button>
+            <button type="button" class="seg-btn filter-loc-btn" data-loc="Bilik Pemulihan" aria-pressed="false">Bilik Pemulihan</button>
+            <button type="button" class="seg-btn filter-loc-btn" data-loc="Belum direkod" aria-pressed="false">Belum direkod</button>
+          </div>
+
+          <div class="search-field">
+            <label for="inv-search">Cari peranti</label>
+            <input type="search" id="inv-search" placeholder="Contoh: Dell, Tablet, iPad...">
+          </div>
+        </div>
+
+        <p class="state-banner" id="inv-feedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="table-scroll">
+          <table class="simple-table inv-table">
+            <thead>
+              <tr>
+                <th scope="col">Peranti / Kategori</th>
+                <th scope="col">Lokasi</th>
+                <th scope="col">Sumber / Pemilikan</th>
+                <th scope="col" class="num">Direkod</th>
+                <th scope="col" class="num">Berfungsi</th>
+                <th scope="col">Status &amp; catatan</th>
+                <th scope="col">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="audit-notes">
+          <h3>Nota semakan data inventori (perlu disahkan sebelum cetak rasmi)</h3>
+          <ul>
+            <li>Tablet Samsung Galaxy Tab S6 Lite: 20 unit direkodkan (18 berfungsi dalam <code>Senarai Alatan ICT 2025.docx</code>). No. siri <code>KPM/JPNSEL/BBC5027/H/21/059</code> ditanda tiada. Dalam fail kod perolehan, no. siri <code>072</code> dan <code>073</code> tertulis dua kali.</li>
+            <li>Laptop Acer Pentadbir (sumbangan LPS): <code>Senarai Alatan ICT 2025.docx</code> mencatat 3 unit, manakala fail kod perolehan menyenaraikan 4 unit termasuk unit diterima pada 7 April 2026 untuk PSS.</li>
+            <li>Laptop Lenovo Guru (sewa milik KPM sehingga 2027): lokasi ditulis "Bilik Penolong Kanan" dalam fail 2025 dan "Bilik Komputer" dalam fail kod perolehan.</li>
+            <li>Chromebook dan iPad tiada dalam senarai inventori asal. Gunakan butang "Tambah / kemas kini peranti" untuk memasukkan kiraan sebenar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bahagian 4: Program Berbukti & Log Tambahan Manual -->
+    <section id="program-log" class="band" aria-labelledby="tajuk-program">
+      <div class="container">
+        <div class="two-col-editorial">
+          <div>
+            <h2 id="tajuk-program">Program &amp; aktiviti berbukti (2025-2026)</h2>
+            <p class="band-sub">Rekod penggunaan luar jadual tetap yang mempunyai dokumen OPR atau folder sokongan dalam <code>ICT 2026</code>. Bilangan jam atau peserta tidak dianggarkan jika tiada dalam dokumen asal.</p>
+
+            <ol class="evidence-list" id="evidence-list"></ol>
+          </div>
+
+          <div class="log-panel">
+            <h2>Log penggunaan tambahan (sebenar)</h2>
+            <p class="band-sub">Fail <code>Rekod Pinjaman &amp; Pemulangan Alatan ICT 2025.docx</code> hanya mengandungi satu baris contoh ("Ali"). Masukkan rekod sebenar penggunaan luar jadual di sini supaya kiraan tambahan kekal terpisah dan telus.</p>
+
+            <form id="log-form" class="log-form" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="log-date">Tarikh</label>
+                  <input type="date" id="log-date" name="date" required>
+                </div>
+                <div class="field">
+                  <label for="log-slots">Bilangan slot (30 min)</label>
+                  <input type="number" id="log-slots" name="slots" min="1" max="10" step="1" placeholder="Contoh: 2" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="log-activity">Aktiviti / Kelas</label>
+                <input type="text" id="log-activity" name="activity" placeholder="Contoh: Latihan DCS Tahun 6" required>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="log-teacher">Nama guru</label>
+                  <input type="text" id="log-teacher" name="teacher" placeholder="Nama guru terlibat" required>
+                </div>
+                <div class="field">
+                  <label for="log-note">Catatan (pilihan)</label>
+                  <input type="text" id="log-note" name="note" placeholder="Peranti digunakan, dll.">
+                </div>
+              </div>
+
+              <p class="form-error" id="log-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan rekod log</button>
+                <button type="button" class="btn btn-secondary" id="export-log-csv-btn">Muat turun CSV log</button>
+              </div>
+            </form>
+
+            <div class="log-table-wrap">
+              <div class="log-list-head">
+                <h3>Rekod tersimpan (<span id="log-count">0</span>)</h3>
+                <span class="log-total" id="log-total-slots">Jumlah: 0 slot (0 minit)</span>
+              </div>
+              <div id="log-empty" class="empty-state">
+                <p>Belum ada rekod penggunaan tambahan dimasukkan. Gunakan borang di atas untuk merekod sesi sebenar di luar jadual BM dan BC.</p>
+              </div>
+              <div class="table-scroll" id="log-table-scroll" hidden>
+                <table class="simple-table log-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tarikh</th>
+                      <th scope="col">Aktiviti</th>
+                      <th scope="col">Guru</th>
+                      <th scope="col" class="num">Slot</th>
+                      <th scope="col">Padam</th>
+                    </tr>
+                  </thead>
+                  <tbody id="log-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bahagian 5: Galeri Makmal Komputer (4 Slot Gambar) -->
+    <section id="galeri-makmal" class="band band-alt" aria-labelledby="tajuk-galeri">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <h2 id="tajuk-galeri">Galeri makmal komputer / Bilik ICT</h2>
+            <p class="band-sub">Muat naik 3 hingga 4 gambar sebenar makmal komputer. Gambar disimpan secara tempatan dalam pelayar anda (localStorage) tanpa dihantar ke pelayan luar.</p>
+          </div>
+          <div class="controls-row">
+            <span class="photo-count" id="photo-count">0 / 4 gambar dimuat naik</span>
+          </div>
+        </div>
+
+        <p class="state-banner" id="gallery-feedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bahagian 6: Infrastruktur Rangkaian & Sumber Fail -->
+    <section id="rangkaian-sumber" class="band" aria-labelledby="tajuk-rangkaian">
+      <div class="container network-grid">
+        <div>
+          <h2 id="tajuk-rangkaian">Konteks rangkaian internet sekolah</h2>
+          <p class="band-sub">Dipetik daripada <code>PROJEK PELUASAN RANGKAIAN SJKC CHOONG CHEE.pdf</code> untuk menjelaskan catatan "kekangan internet" dalam laporan OPR.</p>
+          <dl class="plain-facts">
+            <div>
+              <dt>Talian sedia ada &amp; naik taraf</dt>
+              <dd>800 Mbps (TM), dijadual naik taraf kepada 2 Gbps bermula 27 Julai 2026 di bawah Subwaran Ke-3.</dd>
+            </div>
+            <div>
+              <dt>Kekangan dalaman dikenal pasti</dt>
+              <dd>Sambungan antara dua blok menggunakan wireless bridge dan main switch 100 Mbps (Fast Ethernet), mengehadkan WiFi sekitar 90 hingga 95 Mbps.</dd>
+            </div>
+            <div>
+              <dt>Cadangan naik taraf</dt>
+              <dd>Kabel fiber optik 100 meter, 2 Fiber Media Converter, 2 Gigabit Switch 8-Port, dan aksesori PVC (anggaran RM 950.00).</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h2>Sumber fail asal</h2>
+          <ul class="source-list">
+            <li><code>ICT 2026/Senarai Alatan ICT 2025.docx</code></li>
+            <li><code>ICT 2026/Senarai barang ICT (KOD PEROLEHAN).docx</code></li>
+            <li><code>ICT 2026/JADUAL WAKTU ICT/(Jan 2026) ICT时间表 .docx</code></li>
+            <li><code>ICT 2026/JADUAL WAKTU ICT/(Mei 2026) ICT时间表 .docx</code></li>
+            <li><code>ICT 2026/JADUAL WAKTU ICT/JADUAL ICT MEI 2026.pdf</code></li>
+            <li><code>ICT 2026/OPR/*.pdf</code> (4 fail OPR program)</li>
+            <li><code>ICT 2026/PROJEK PELUASAN RANGKAIAN SJKC CHOONG CHEE.pdf</code></li>
+            <li><code>ICT SJKCCC/2025/(latest) ICT时间表 .docx</code></li>
+            <li><code>ICT SJKCCC/Rekod Pinjaman &amp; Pemulangan Alatan ICT 2025.docx</code></li>
+          </ul>
+          <p class="tiny-note">Aksesori tambahan yang turut direkodkan dalam fail 2025: 2 pencetak Brother (sewa guna/beli), 2 pencetak Epson (sewa), 32 tetikus (30 berfungsi, 2 Logitech rosak), dan 2 kabel komputer Smart TV Prasekolah.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SJK(C) Choong Chee, Hulu Yam Lama (BBC5027). Disusun daripada dokumen folder <code>ICT 2026</code> dan <code>ICT SJKCCC/2025</code>.</p>
+      <p>Disediakan untuk semakan dalaman oleh Guru ICT: Puteri Ezreen Syarihah.</p>
+    </div>
+  </footer>
+
+  <!-- Dialog kemas kini peranti -->
+  <dialog id="device-dialog" class="app-dialog" aria-labelledby="device-dialog-title">
+    <form id="device-form" method="dialog" class="dialog-body" novalidate>
+      <div class="dialog-head">
+        <h2 id="device-dialog-title">Tambah / kemas kini peranti</h2>
+        <button type="button" class="btn btn-ghost dialog-close" id="close-device-dialog" aria-label="Tutup dialog">Tutup</button>
+      </div>
+
+      <input type="hidden" id="dev-id" value="">
+
+      <div class="field">
+        <label for="dev-name">Nama peranti / kategori</label>
+        <input type="text" id="dev-name" required placeholder="Contoh: iPad (Pemulihan Khas)">
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="dev-location">Lokasi</label>
+          <select id="dev-location" required>
+            <option value="Bilik Komputer">Bilik Komputer</option>
+            <option value="Pejabat">Pejabat</option>
+            <option value="Bilik Pemulihan">Bilik Pemulihan</option>
+            <option value="Bilik Penolong Kanan">Bilik Penolong Kanan</option>
+            <option value="Belum direkod">Belum direkod</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dev-owner">Sumber / pemilikan</label>
+          <input type="text" id="dev-owner" placeholder="Contoh: Kerajaan / PIBG / LPS">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="dev-total">Jumlah direkod (kosong jika belum pasti)</label>
+          <input type="number" id="dev-total" min="0" max="500" step="1" placeholder="Belum direkod">
+        </div>
+        <div class="field">
+          <label for="dev-working">Jumlah berfungsi</label>
+          <input type="number" id="dev-working" min="0" max="500" step="1" placeholder="Belum direkod">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dev-note">Catatan / no. siri</label>
+        <textarea id="dev-note" rows="3" placeholder="Masukkan no. siri, status rosak, atau rujukan fail"></textarea>
+      </div>
+
+      <p class="form-error" id="dev-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="cancel-device-btn">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan peranti</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog paparan besar gambar -->
+  <dialog id="lightbox-dialog" class="app-dialog lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="lightbox-title">Pratonton gambar makmal</h2>
+        <button type="button" class="btn btn-ghost dialog-close" id="close-lightbox-dialog" aria-label="Tutup pratonton">Tutup</button>
+      </div>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
